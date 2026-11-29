@@ -21,4 +21,6 @@ NetworkPolicy document to `k8s/sample-workloads.yaml` admitting only that prefix
 no differences between the file and the cluster; on `git-only/` it is not checked and the package says it is a Git-only run.
 The program reports `programReleasable: true`.
 
-**Not yet run.**
+**Released:** `git-live/` on 2026-11-16 and `git-only/` on 2026-11-17, and both again on 2026-11-30 under the current protocol texts
+(`programReleasable: true` every time). Both variants work out `10.99.0.0/27`; on `git-live/` the drift fact compared the file with the
+live cluster and found no differences.

@@ -98,17 +98,32 @@ cluster assigns, a node's range) ships `live/` + `git-live/` instead, or `live/`
   network derivation was checked against the harvested addresses.
 - Five gates, each released by a person: the plan, the exporter range, and one per change package. Nothing was applied.
 
+## Released from this repository — network and Kubernetes
+
+| Use case | Shape | Released |
+|---|---|---|
+| [`telemetry-export-net-k8s-r2`](telemetry-export-net-k8s-r2/) | a network value leg works out the telemetry exporter range; a Kubernetes change leg admits only that range to the receiver | `git-live/` 2026-11-16, `git-only/` 2026-11-17; both again 2026-11-30 |
+| [`telemetry-export-net-k8s`](telemetry-export-net-k8s/) | the first revision of the same program, `git-live/` only; kept as its run's input | `git-live/` 2026-11-16 |
+
+### What each run proved
+
+**`telemetry-export-net-k8s-r2`**
+- The range the value leg works out from the files alone matches the one it works out from the files and the running switches
+  (`10.99.0.0/27`, from six exporter addresses on the two switches), so the files here reflect what the switches hold.
+- The change is one NetworkPolicy document added to `k8s/sample-workloads.yaml`, the file the team keeps in Git; the platform
+  checked that the edit stayed inside the declared change.
+- On `git-live/` the platform compared the file with the live cluster (five objects, no differences). On `git-only/` it is not
+  checked, and the package says it is a Git-only run.
+- Each leg removed the read-only service it registered when it finished; a Git-only leg registers none and says so.
+- Three gates, each released by a person: the plan, the exporter range and the Kubernetes change package. Nothing was applied.
+
 ## Prepared — network, not yet released
 
 | Use case | Variants | What it does |
 |---|---|---|
 | [`igp-migration-2node-r18`](igp-migration-2node-r18/) | `live/` | OSPF to IS-IS in four gated phases; a person applies each phase before the next. R18's specification (released 2026-08-28), updated only for the current platform |
 
-## Pending — Kubernetes, Terraform, observability
-
-[`telemetry-export-net-k8s-r2`](telemetry-export-net-k8s-r2/) — the same program as `git-only/` and `git-live/` twins. Not yet run.
-
-[`telemetry-export-net-k8s`](telemetry-export-net-k8s/) — a network value leg works out the telemetry exporter range; a Kubernetes change leg admits only that range to the receiver. Written by hand with the spec checklist; Kubernetes reads Git and the live cluster. Not yet run.
+## Earlier revisions — kept as their runs' inputs
 
 Earlier revisions, kept as their runs' inputs: [`telemetry-export-held-r2`](telemetry-export-held-r2/), [`telemetry-export-held`](telemetry-export-held/) and [`held-terraform-window-p1`](held-terraform-window-p1/).
 None has run from this repository, and none runs to completion today: from terraform-iac 1.17.0 a Terraform leg with no

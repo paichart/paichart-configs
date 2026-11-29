@@ -19,4 +19,5 @@ today's files and switches, `10.99.0.0/27`; the leg works it out, the spec does 
 NetworkPolicy document to `k8s/sample-workloads.yaml` admitting only that prefix, and the platform's drift fact reads no
 differences between the file and the cluster. The program reports `programReleasable: true`.
 
-**Not yet run.**
+**Released:** `git-live/` on 2026-11-16 (`programReleasable: true`). Kept as that run's input; new runs use
+[`telemetry-export-net-k8s-r2`](../telemetry-export-net-k8s-r2/).
