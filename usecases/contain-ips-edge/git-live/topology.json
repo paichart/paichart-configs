@@ -1,0 +1,24 @@
+{
+  "name": "contain-ips-edge-git-live",
+  "description": "A one-leg network program: an inbound access list on the edge switch that denies and logs two addresses a threat report approved for containment.",
+  "fabric": {
+    "devices": [
+      "ceos1"
+    ],
+    "edgePort": "Ethernet3",
+    "containmentList": [
+      "192.0.2.45/32",
+      "198.51.100.23/32"
+    ]
+  },
+  "configRepo": {
+    "owner": "paichart",
+    "repo": "paichart-configs",
+    "paths": [
+      "network/base/ceos1-startup.cfg"
+    ]
+  },
+  "readOnlyServices": {
+    "deviceDescriptorUrl": "https://raw.githubusercontent.com/paichart/paichart/main/descriptors/ceos-lab-readonly-descriptor.json"
+  }
+}
