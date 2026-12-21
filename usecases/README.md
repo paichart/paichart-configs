@@ -16,6 +16,7 @@ cluster assigns, a node's range) ships `live/` + `git-live/` instead, or `live/`
 | [`loopback-ceos2`](loopback-ceos2/) | a value leg works out one free exporter address; a change leg adds a loopback on ceos2 with it | `git-only/` 2026-11-11, `git-live/` 2026-11-11 |
 | [`firewall-partner-path-r2`](firewall-partner-path-r2/) | two change legs: the edge switch admits partner HTTPS and source-NATs it to a pool it selects and advertises; the core switch admits only that pool | `git-only/` 2026-11-11, `git-live/` 2026-11-12 |
 | [`ssh-access-triangle`](ssh-access-triangle/) | one change leg adds an SSH allowlist for the management network on three switches | `git-only/` 2026-11-12 |
+| [`contain-ips-edge`](contain-ips-edge/) | one change leg denies and logs two addresses a threat report approved for containment, at the edge switch | `git-only/` 2026-12-21 |
 
 ### What each run proved
 
@@ -42,6 +43,14 @@ cluster assigns, a node's range) ships `live/` + `git-live/` instead, or `live/`
 - One leg changed three switches the same way, from their files alone.
 - The stanza was accepted by the switch software in a configuration session (then discarded). Not shown yet: SSH refused on a
   running switch (the three-switch lab is not running).
+
+**`contain-ips-edge`**
+- A threat triage report in the same project suggested two addresses for containment; a person approved them, and this program
+  turned the approved list into a reviewed change package (documentation addresses stand in for the real ones).
+- Every rule in the spec reached the package: the list's name, its remark, the order of its lines, the port and direction, and
+  nothing else changed.
+- The stanza was accepted by the running switch in a configuration session (then discarded). Not shown yet: a listed address
+  refused on a running switch.
 
 ## Released from this repository — Terraform
 
