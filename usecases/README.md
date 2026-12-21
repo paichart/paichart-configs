@@ -9,6 +9,15 @@ running switches. The two `requirements.md` files of a pair differ only in their
 (CI checks it). A use case ships `git-only/` + `git-live/`; one whose values exist only in the running system (an address a
 cluster assigns, a node's range) ships `live/` + `git-live/` instead, or `live/` alone, and its README says why.
 
+## Report pipelines — reference
+
+A report pipeline's input is one brief, not a `requirements.md` and a `topology.json`, so it has no variants. A reference example
+shows how a report is built; it needs services the self-host install does not ship, and its README names them.
+
+| Use case | Shape | Run |
+|---|---|---|
+| [`edge-threat-triage`](edge-threat-triage/) | a weekly Cloudflare edge triage: three threat-intelligence lookups, the team's rule table applied by the platform, containment suggestions for a person; feeds [`contain-ips-edge`](contain-ips-edge/) | released 2026-12-21 (hosted demo) |
+
 ## Released from this repository — network
 
 | Use case | Shape | Released |
