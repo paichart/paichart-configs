@@ -72,8 +72,8 @@ its first read. To write a spec from scratch, copy the shape of a released use c
 
 **State each network device's platform and software version** (`platform`, `os_version` in `topology.json`, and one sentence in the
 spec). Only Arista EOS is proven on running devices. Other vendors, Fortinet FortiOS among them, are untested: read
-["Other vendors"](https://github.com/paichart/paichart/blob/main/docs/NETWORK-SERVICE.md#other-vendors) first. FortiOS secrets are
-not redacted, so take them out of the file.
+["Other vendors"](https://github.com/paichart/paichart/blob/main/docs/NETWORK-SERVICE.md#other-vendors) first. pAIchart redacts
+FortiOS secrets from redactor version `paichart.r10/14`, tested on made-up configurations only, so still take them out of the file.
 
 ## Feedback
 
