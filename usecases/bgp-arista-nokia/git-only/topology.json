@@ -1,0 +1,25 @@
+{
+  "name": "bgp-arista-nokia-git-only",
+  "description": "A one-leg network program: eBGP between one Arista switch and two Nokia switches, so that every router loopback reaches every other.",
+  "fabric": {
+    "devices": [
+      { "name": "ceos1", "kind": "switch", "platform": "arista_eos", "os_version": "4.32.2.1F", "asn": 65020, "loopback": "10.97.0.1/32" },
+      { "name": "srl1", "kind": "switch", "platform": "nokia_srlinux", "os_version": "26.7.2", "asn": 65021, "loopback": "10.97.0.11/32" },
+      { "name": "srl2", "kind": "switch", "platform": "nokia_srlinux", "os_version": "26.7.2", "asn": 65022, "loopback": "10.97.0.12/32" }
+    ],
+    "links": [
+      { "a": "ceos1 Ethernet1 10.0.21.1/30", "b": "srl1 ethernet-1/1 10.0.21.2/30" },
+      { "a": "ceos1 Ethernet2 10.0.22.1/30", "b": "srl2 ethernet-1/1 10.0.22.2/30" }
+    ],
+    "loopbackPool": "10.97.0.0/24"
+  },
+  "configRepo": {
+    "owner": "paichart",
+    "repo": "paichart-configs",
+    "paths": [
+      "network/bgp-arista-nokia/ceos1-startup.cfg",
+      "network/bgp-arista-nokia/srl1-startup.cfg",
+      "network/bgp-arista-nokia/srl2-startup.cfg"
+    ]
+  }
+}

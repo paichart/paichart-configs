@@ -10,7 +10,7 @@ from [What you can run](#what-you-can-run). Everything marked `git-only/` needs 
 
 | Folder | Domain | Status |
 |---|---|---|
-| `network/` | network-provisioning — one startup configuration per device, per topology (`base`, `igp-2node`, `igp-triangle`) | **in use** |
+| `network/` | network-provisioning — one startup configuration per device, per topology (`base`, `igp-2node`, `igp-triangle`, `bgp-arista-nokia`) | **in use** |
 | `k8s/`, `terraform/` | Kubernetes, Terraform | **in use** |
 | `observability/` | observability-config — the collector configuration (`otelcol/config.yaml`) and the OTLP ingress proxy files (`nginx/*.conf`) | **in use** (observability-config 1.12.0 or later) |
 | `usecases/` | program inputs (`requirements.md` + `topology.json`) and what each run proved | see [`usecases/README.md`](usecases/README.md) |
