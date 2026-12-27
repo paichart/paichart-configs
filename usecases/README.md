@@ -4,8 +4,8 @@ Each folder is a pAIchart **program** input: a `requirements.md` and a `topology
 be running, which values are placeholders and what success looks like. **Released** means a run came back
 `programReleasable: true` — every leg approved and the program's integration reviewer approved.
 
-Variants: `git-only/` reads only the files in this repository; `git-live/` also reads the running switches; `live/` reads only the
-running switches. The two `requirements.md` files of a pair differ only in their Device sources blocks and "Connection surfaces"
+Variants: `git-only/` reads only the files in this repository; `git-live/` also reads the running systems; `live/` reads only the
+running systems. The two `requirements.md` files of a pair differ only in their Device sources blocks and "Connection surfaces"
 (CI checks it). A use case ships `git-only/` + `git-live/`; one whose values exist only in the running system (an address a
 cluster assigns, a node's range) ships `live/` + `git-live/` instead, or `live/` alone, and its README says why.
 
@@ -158,5 +158,5 @@ Design artifacts for the Program Architect (fetch ONLY these two URLs):
 - requirements: https://raw.githubusercontent.com/paichart/paichart-configs/main/usecases/loopback-ceos2/git-only/requirements.md
 ```
 
-The hub must be allowed to read this repository: `GIT_FILE_SOURCE_PIN=paichart/paichart-configs` (self-host run sheet step 9c).
-A `git-live/` or `live/` variant also needs the read-only device service its topology names; without it a leg stops and says why.
+The hub must be allowed to read this repository: `GIT_FILE_SOURCE_PIN=paichart/paichart-configs` (pAIchart's INSTALL.md, step 9c).
+A `git-live/` or `live/` variant also needs each read-only service its topology names; without it a leg stops and says why.
