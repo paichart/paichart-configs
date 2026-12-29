@@ -1,0 +1,21 @@
+{
+  "name": "chg0030001-contain-edge",
+  "description": "ServiceNow CHG0030001: a one-leg network program that binds an inbound access list on the edge switch, denying and logging two addresses.",
+  "fabric": {
+    "devices": [
+      "ceos1"
+    ],
+    "edgePort": "Ethernet3",
+    "containmentList": [
+      "192.0.2.45/32",
+      "198.51.100.23/32"
+    ]
+  },
+  "configRepo": {
+    "owner": "paichart",
+    "repo": "paichart-configs",
+    "paths": [
+      "network/base/ceos1-startup.cfg"
+    ]
+  }
+}
