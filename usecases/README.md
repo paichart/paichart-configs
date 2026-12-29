@@ -9,6 +9,9 @@ running systems. The two `requirements.md` files of a pair differ only in their 
 (CI checks it). A use case ships `git-only/` + `git-live/`; one whose values exist only in the running system (an address a
 cluster assigns, a node's range) ships `live/` + `git-live/` instead, or `live/` alone, and its README says why.
 
+**Starting from a ticket?** [Writing a ticket](WRITING-A-TICKET.md) says what a change request needs so that it can become one of these, with an
+example for network, Kubernetes, Terraform and observability.
+
 ## Report pipelines — reference
 
 A report pipeline's input is one brief, not a `requirements.md` and a `topology.json`, so it has no variants. A reference example
