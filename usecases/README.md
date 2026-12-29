@@ -29,6 +29,7 @@ shows how a report is built; it needs services the self-host install does not sh
 | [`firewall-partner-path-r2`](firewall-partner-path-r2/) | two change legs: the edge switch admits partner HTTPS and source-NATs it to a pool it selects and advertises; the core switch admits only that pool | `git-only/` 2026-11-11, `git-live/` 2026-11-12 |
 | [`ssh-access-triangle`](ssh-access-triangle/) | one change leg adds an SSH allowlist for the management network on three switches | `git-only/` 2026-11-12 |
 | [`contain-ips-edge`](contain-ips-edge/) | one change leg denies and logs two addresses a threat report approved for containment, at the edge switch | `git-only/` 2026-12-21 |
+| [`bgp-arista-nokia`](bgp-arista-nokia/) | one change leg sets up eBGP between one Arista and two Nokia switches, each in its own syntax | `git-only/` 2026-12-29 |
 
 ### What each run proved
 
@@ -63,6 +64,12 @@ shows how a report is built; it needs services the self-host install does not sh
   nothing else changed.
 - The stanza was accepted by the running switch in a configuration session (then discarded). Not shown yet: a listed address
   refused on a running switch.
+
+**`bgp-arista-nokia`**
+- One leg wrote one change in two vendors' syntax, with matching values at both ends of each session.
+- The package was applied to a lab as written: both sessions established and every switch reached the other two switches' loopbacks.
+- Two flaws in its instructions are named in the use case's README: a check command SR Linux refuses, and an apply order that differed
+  from the spec.
 
 ## Released from this repository — Terraform
 
@@ -142,7 +149,6 @@ shows how a report is built; it needs services the self-host install does not sh
 
 | Use case | Variants | What it does |
 |---|---|---|
-| [`bgp-arista-nokia`](bgp-arista-nokia/) | `git-only/` | eBGP between one Arista and two Nokia switches, each written in its own syntax; the first use case with a second vendor |
 | [`igp-migration-2node-r18`](igp-migration-2node-r18/) | `live/` | OSPF to IS-IS in four gated phases; a person applies each phase before the next. R18's specification (released 2026-08-28), updated only for the current platform |
 
 ## Earlier revisions — kept as their runs' inputs

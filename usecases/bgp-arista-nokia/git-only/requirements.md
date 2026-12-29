@@ -44,6 +44,7 @@ Pipeline 1 changes ceos1, srl1 and srl2, each in that switch's own configuration
 - Pipeline 1 chooses the names of the policies, prefix lists and peer groups, and uses the same names on both vendors where the
   syntax allows it.
 - The sessions carry no password. This is a lab, and the package says so.
+- The package's apply order is ceos1 first, then srl1, then srl2.
 - Pipeline 1 gives, for each switch, the commands that check the change once it is applied: the session state, the number of
   loopbacks received and accepted, and a ping from the switch's own router loopback to each of the other two.
 
@@ -58,7 +59,7 @@ srl2: git-file — service github-service ; paichart/paichart-configs/network/bg
 
 ## Node C — integration review (facts only)
 
-Check numbering is FIXED and referenced by number elsewhere. A new requirement APPENDS (6, 7, …).
+Check numbering is FIXED and referenced by number elsewhere. A new requirement APPENDS (7, 8, …).
 
 1. The package configures exactly two eBGP sessions, ceos1 with srl1 and ceos1 with srl2, and on each session both ends name the
    other end's link address and AS number as the table in "What must happen" gives them.
@@ -67,6 +68,7 @@ Check numbering is FIXED and referenced by number elsewhere. A new requirement A
    /32 mask.
 4. ceos1's change is written in Arista EOS syntax; the changes for srl1 and srl2 are written in Nokia SR Linux syntax.
 5. Pipeline 1 makes no change on any switch beyond BGP and the policies and prefix lists it uses.
+6. The package's apply order is ceos1, then srl1, then srl2.
 
 ## Validation shape
 

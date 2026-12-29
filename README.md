@@ -40,6 +40,7 @@ You need a self-hosted pAIchart with an Anthropic API key (pAIchart's [INSTALL.m
 | [`loopback-ceos2`](usecases/loopback-ceos2/) | network | works out a free address, then adds a loopback with it. Start here |
 | [`ssh-access-triangle`](usecases/ssh-access-triangle/) | network | an SSH allowlist on three switches |
 | [`contain-ips-edge`](usecases/contain-ips-edge/) | network | blocks two addresses at the edge switch |
+| [`bgp-arista-nokia`](usecases/bgp-arista-nokia/) | network | BGP between one Arista and two Nokia switches, each in its own syntax |
 | [`firewall-partner-path-r2`](usecases/firewall-partner-path-r2/) | network | partner HTTPS through two switches, with an address pool passed from one leg to the next |
 | [`terraform-archive-owner-tag`](usecases/terraform-archive-owner-tag/) | Terraform | adds an owner tag to a bucket |
 | [`telemetry-export-net-k8s-r2`](usecases/telemetry-export-net-k8s-r2/) | network, Kubernetes | works out an address range, then admits only that range to a service |
@@ -71,7 +72,8 @@ Copy the layout (`network/<topology>/<device>-startup.cfg`, one file per device)
 its first read. To write a spec from scratch, copy the shape of a released use case.
 
 **State each network device's platform and software version** (`platform`, `os_version` in `topology.json`, and one sentence in the
-spec). Only Arista EOS is proven on running devices. Other vendors, Fortinet FortiOS among them, are untested: read
+spec). Arista EOS is proven on running devices; one Nokia SR Linux package has been applied in a lab. Other vendors, Fortinet FortiOS among
+them, are untested: read
 ["Other vendors"](https://github.com/paichart/paichart/blob/main/docs/NETWORK-SERVICE.md#other-vendors) first. pAIchart redacts
 FortiOS secrets from redactor version `paichart.r10/14`, tested on made-up configurations only, so still take them out of the file.
 

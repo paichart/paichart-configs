@@ -6,11 +6,22 @@ One change leg sets up eBGP between an Arista switch and two Nokia switches, as 
 repository: `srl1 (AS 65021) — ceos1 (AS 65020) — srl2 (AS 65022)`. Before the change no switch reaches another's loopback; after
 it, each one does.
 
-**Prepared, not yet released.** It is the first use case with a second vendor: no pAIchart run has written Nokia SR Linux
-configuration yet.
+**Released:** 2026-12-29 — the leg and the integration review approved, on the first run. It is the first use case with a second
+vendor, and the first Nokia SR Linux configuration a pAIchart run has written.
+
+**Applied to a lab the same day, exactly as written.** Both sessions established, all six loopback pings (each switch to the other
+two) went from no reply to no loss, and nothing outside the package's own lines changed on the Nokia switches.
+
+**Two flaws the reviewers did not catch,** both in the instructions, neither in the configuration:
+- Two of the sixteen checks use `show network-instance default route-table ipv4-unicast summary`, which SR Linux 26.7.2 refuses. The
+  run read files only, so it had no device to try a command on. `info from state network-instance default route-table ipv4-unicast`
+  shows the same routes.
+- The package applied ceos1 last; the spec said first. It made no difference here. The spec now states the order as a rule for the leg
+  and as integration check 6. The released run used the revision before that (commit `9f200b4`).
 
 **The catch it is built around.** SR Linux refuses every eBGP route, in both directions, until a policy allows it; Arista EOS does
-not. With the sessions alone, both sides show BGP as established and no ping gets through. Seen in the lab on 2026-12-28.
+not. With the sessions alone, both sides show BGP as established and no ping gets through. Seen in the lab on 2026-12-28. The spec asks
+for explicit policy on every switch, and the package had it, in both directions.
 
 **Git only.** There is no `git-live/` variant yet: pAIchart has no read-only service for SR Linux.
 
@@ -24,7 +35,7 @@ not. With the sessions alone, both sides show BGP as established and no ping get
 - One change leg with three Git file sources and no device service.
 - Its package edits `network/bgp-arista-nokia/{ceos1,srl1,srl2}-startup.cfg`, each in its own vendor's syntax, with a rollback and
   the checks to run after applying.
-- The integration review approves checks 1–5. You apply the package: ceos1, then srl1, then srl2.
+- The integration review approves checks 1–6. You apply the package: ceos1, then srl1, then srl2.
 
 ## Try it on a lab
 
