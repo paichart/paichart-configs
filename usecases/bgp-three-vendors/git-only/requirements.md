@@ -44,6 +44,8 @@ Pipeline 1 changes ceos1, srl1 and frr1, each in that switch's own configuration
   that lets a switch work without a policy is not used.
 - Pipeline 1 chooses the names of the policies, prefix lists and peer groups, and uses the same names on all three vendors where
   the syntax allows it.
+- On Nokia SR Linux a policy is attached to BGP as a list, in square brackets, even when there is one policy:
+  `export-policy [ NAME ]` and `import-policy [ NAME ]`.
 - The sessions carry no password. This is a lab, and the package says so.
 - The package's apply order is ceos1 first, then srl1, then frr1.
 - Pipeline 1 gives, for each switch, the commands that check the change once it is applied: the session state, the number of

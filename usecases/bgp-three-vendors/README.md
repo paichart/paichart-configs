@@ -6,7 +6,12 @@ One change leg sets up eBGP between an Arista switch, a Nokia SR Linux switch an
 this repository: `srl1 (AS 65031) — ceos1 (AS 65030) — frr1 (AS 65032)`. Before the change no device reaches another's loopback; after
 it, each one does.
 
-**Prepared, not yet released.** No pAIchart run has written FRR configuration yet. The two-vendor version,
+**Run once, on 2027-01-01: approved by both reviewers, then refused by the Nokia.** Arista EOS accepted the package as written, and FRR's
+own test listed only added lines. SR Linux refused two lines: `export-policy` and `import-policy` take a list, `[ NAME ]`, and the package wrote
+the bare name. The package had listed that form as untested and asked for `commit validate` first, which refused it before anything changed.
+With those two lines corrected by hand, both sessions came up in the lab and every loopback ping worked.
+
+The spec now states the bracket form. That revision has not been run yet. The run used commit `e420ba8`. The two-vendor version,
 [`bgp-arista-nokia`](../bgp-arista-nokia/), is released.
 
 **Git only.** There is no `git-live/` variant yet: pAIchart has no read-only service for SR Linux or FRR.
