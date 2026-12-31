@@ -150,6 +150,7 @@ shows how a report is built; it needs services the self-host install does not sh
 
 | Use case | Variants | What it does |
 |---|---|---|
+| [`bgp-three-vendors`](bgp-three-vendors/) | `git-only/` | eBGP between an Arista switch, a Nokia switch and an FRR router, each written in its own syntax |
 | [`igp-migration-2node-r18`](igp-migration-2node-r18/) | `live/` | OSPF to IS-IS in four gated phases; a person applies each phase before the next. R18's specification (released 2026-08-28), updated only for the current platform |
 
 ## Earlier revisions — kept as their runs' inputs
