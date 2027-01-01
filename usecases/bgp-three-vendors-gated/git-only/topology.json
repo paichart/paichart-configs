@@ -1,0 +1,52 @@
+{
+  "name": "bgp-three-vendors-gated-git-only",
+  "description": "A one-leg network program: eBGP between an Arista switch, a Nokia switch and an FRR router, so that every router loopback reaches every other.",
+  "fabric": {
+    "devices": [
+      {
+        "name": "ceos1",
+        "kind": "switch",
+        "platform": "arista_eos",
+        "os_version": "4.32.2.1F",
+        "asn": 65030,
+        "loopback": "10.95.0.1/32"
+      },
+      {
+        "name": "srl1",
+        "kind": "switch",
+        "platform": "nokia_srlinux",
+        "os_version": "26.7.2",
+        "asn": 65031,
+        "loopback": "10.95.0.11/32"
+      },
+      {
+        "name": "frr1",
+        "kind": "router",
+        "platform": "frrouting",
+        "os_version": "10.7.1",
+        "asn": 65032,
+        "loopback": "10.95.0.12/32"
+      }
+    ],
+    "links": [
+      {
+        "a": "ceos1 Ethernet1 10.0.31.1/30",
+        "b": "srl1 ethernet-1/1 10.0.31.2/30"
+      },
+      {
+        "a": "ceos1 Ethernet2 10.0.32.1/30",
+        "b": "frr1 eth1 10.0.32.2/30"
+      }
+    ],
+    "loopbackPool": "10.95.0.0/24"
+  },
+  "configRepo": {
+    "owner": "paichart",
+    "repo": "paichart-configs",
+    "paths": [
+      "network/bgp-three-vendors/ceos1-startup.cfg",
+      "network/bgp-three-vendors/srl1-startup.cfg",
+      "network/bgp-three-vendors/frr1-startup.conf"
+    ]
+  }
+}
