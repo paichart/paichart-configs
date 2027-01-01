@@ -23,19 +23,18 @@ together.
 
 ## Approval gates
 
-The plan gate sits first. After Pipeline 1 has produced its change package, a person loads the package into the containerlab lab, and the
-lab test gate approves the result. Then one gate per vendor sits after the lab test gate, each with that vendor's specialist. All of
-them sit before the program completes.
+The plan gate sits first. After Pipeline 1 has produced its change package, three independent gates open, one per vendor, each with that
+vendor's specialist. While a gate waits, its specialist can load the package into the containerlab lab and test it before approving. No
+vendor gate waits for another, and all of them sit before the program completes.
 
 | gate | approves | runs after | blocks | approver |
 |---|---|---|---|---|
 | program plan | the plan, the leg type and the interface contract | the Program Architect | Pipeline 1 | Steve Terry, steve.terry@paichart.com |
-| lab test | the recorded result of loading the package into the lab: what each device answered, the state of both sessions, and the loopback pings | Pipeline 1 producing its change package | the three vendor gates | Steve Terry, steve.terry@paichart.com |
-| Arista change | the ceos1 section of the change package | the lab test gate | program completion only, not Pipeline 1's own work | Jerry Jones, jerry@example.com |
-| Nokia change | the srl1 section of the change package | the lab test gate | program completion only, not Pipeline 1's own work | Rika Smith, rika@example.com |
-| FRR change | the frr1 section of the change package | the lab test gate | program completion only, not Pipeline 1's own work | Brian Wilson, brian@example.com |
+| Arista change | the ceos1 section of the change package | Pipeline 1 producing its change package | program completion only, not Pipeline 1's own work | Jerry Jones, jerry@example.com |
+| Nokia change | the srl1 section of the change package | Pipeline 1 producing its change package | program completion only, not Pipeline 1's own work | Rika Smith, rika@example.com |
+| FRR change | the frr1 section of the change package | Pipeline 1 producing its change package | program completion only, not Pipeline 1's own work | Brian Wilson, brian@example.com |
 
-The lab is a copy made for testing. On any other network the package is applied by a person only after all five gates, ceos1 first,
+The lab is a copy made for testing. On any other network the package is applied by a person only after all four gates, ceos1 first,
 then srl1, then frr1. This run applies nothing.
 
 ## Pipeline 1 objective — eBGP on ceos1, srl1 and frr1 (network-provisioning, change)
